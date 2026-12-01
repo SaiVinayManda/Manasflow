@@ -56,6 +56,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const enableVercelTelemetry = process.env.VERCEL === "1" || process.env.NEXT_PUBLIC_VERCEL_ANALYTICS === "true";
   return <html lang="en" className={`dark ${lexend.variable}`}>
     <body>
       {gaId && <>
@@ -70,8 +71,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <div data-nosnippet=""><Footer navigation={<HubNavigation placement="footer" />} /></div>
       <FloatingWhatsApp />
       {gaId && <ConsentBanner />}
-      <Analytics />
-      <SpeedInsights />
+      {enableVercelTelemetry && <>
+        <Analytics />
+        <SpeedInsights />
+      </>}
     </body>
   </html>;
 }
