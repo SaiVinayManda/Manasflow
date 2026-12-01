@@ -1,3 +1,4 @@
+import { DirectAnswer } from "@/components/seo/direct-answer";
 import { ActionLink as Link } from "./booking-link";
 import { ArrowRight, CheckCircle2, Clock, Cpu, GitBranch, KeyRound, Lock, ShieldCheck, Users } from "lucide-react";
 import { Badge, CallButton, Reveal } from "./shared";
@@ -96,6 +97,7 @@ export function SecurityArchitecturePage() {
         </div>
       </section>
 
+      <DirectAnswer id="customer-data-protection" question="How is customer data protected?" answer="ManasFlow designs deployments around customer-controlled infrastructure and scoped credentials, with monitoring and human approval for sensitive actions. The controls and hosting model are agreed for each engagement and should be matched to the data and systems involved." relatedLinks={[{ label: "Discuss security requirements", href: "/contact" }]} />
       <section className="mf-section sec-pillars">
         <div className="mf-container">
           <div className="sec-section-head">

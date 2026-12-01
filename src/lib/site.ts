@@ -1,4 +1,3 @@
-import hubs from "@/data/manasflow/hub-metadata.json";
 
 export const site = {
   name: "ManasFlow",
@@ -6,7 +5,7 @@ export const site = {
   email: "info@manasflow.com",
   registeredLocation: "Milan, Italy",
   workingLocation: "Remote-first across Europe",
-  description: hubs["/"].description,
+  description: "ManasFlow is an AI automation and software engineering company that develops custom AI agents, integrates business systems and embeds engineers into client teams to automate repetitive operations.",
   legalUpdated: "17 October 2026",
   stats: {
     companiesShipped: "45+",

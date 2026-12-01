@@ -165,12 +165,15 @@ for (const route of ["/llms.txt", "/llms-full.txt"]) {
   assert.ok(response.headers.get("content-type").includes("text/plain"));
   assert.ok(text.startsWith("# ManasFlow\n"));
   assert.ok(/^> .+/m.test(text), "Missing llms blockquote summary");
-  for (const section of ["Core Services", "Platform & Frameworks", "Free AI Tools", "AI Tools Directory", "Playbooks & Insights"]) assert.ok(text.includes(`## ${section}`));
-  assert.ok(text.includes("https://manasflow.com/platform"));
-  assert.ok(text.includes("https://manasflow.com/roi-calculator"));
-  for (const page of indexableRoutes().filter(page => !page.includes("?"))) {
-    const canonical = new URL(page, "https://manasflow.com").href;
-    assert.ok(text.includes(route === "/llms.txt" ? `](${canonical}):` : `URL: ${canonical}\n`), `Missing LLM canonical URL: ${page}`);
+  if (route === "/llms.txt") {
+    for (const section of ["Company Information", "Services", "Knowledge and Resources", "Frequently Asked Questions"]) assert.ok(text.includes(`## ${section}`));
+    for (const page of ["/", "/services", "/faq", "/roi-calculator"]) assert.ok(text.includes(`](${new URL(page, "https://manasflow.com").href}):`), `Missing LLM URL: ${page}`);
+  } else {
+    for (const section of ["Core Services", "Platform & Frameworks", "Free AI Tools", "AI Tools Directory", "Playbooks & Insights"]) assert.ok(text.includes(`## ${section}`));
+    for (const page of indexableRoutes().filter(page => !page.includes("?"))) {
+      const canonical = new URL(page, "https://manasflow.com").href;
+      assert.ok(text.includes(`URL: ${canonical}\n`), `Missing full LLM canonical URL: ${page}`);
+    }
   }
   if (route === "/llms-full.txt") {
     assert.ok(text.includes("Agent runs per month"), "Missing calculator inputs in full context");

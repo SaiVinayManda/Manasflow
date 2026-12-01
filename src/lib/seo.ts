@@ -93,15 +93,16 @@ export function pageGraph(route: string) {
       telephone: WHATSAPP_PHONE, sameAs: [WHATSAPP_PROFILE_URL],
       contactPoint: [{ "@type": "ContactPoint", contactType: "project enquiries", telephone: WHATSAPP_PHONE, url: WHATSAPP_PROFILE_URL }],
       description: site.description, knowsAbout: ["AI Automation", "n8n", "Claude Code", "LLM Agents", "SaaS Engineering"] },
-    { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.name, alternateName: "manasflow.com", publisher: { "@id": organizationId } },
+    { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.name, alternateName: "manasflow.com", inLanguage: "en", publisher: { "@id": organizationId } },
     ...Object.entries(hubs).flatMap(([href, hub]) => "label" in hub ? [{ "@type": "SiteNavigationElement", "@id": `${site.url}/#nav-${href.slice(1)}`, name: hub.label, url: absoluteUrl(href), isPartOf: { "@id": `${site.url}/#website` } }] : []),
-    { "@type": "WebPage", "@id": pageId, url, name: page.title, description: page.description, isPartOf: { "@id": `${site.url}/#website` }, publisher: { "@id": organizationId },
+    { "@type": "WebPage", "@id": pageId, url, name: page.title, description: page.description, inLanguage: "en", about: { "@id": organizationId }, isPartOf: { "@id": `${site.url}/#website` }, publisher: { "@id": organizationId },
       ...(crumbs.length ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
-      ...(page.modified ? { dateModified: page.modified } : {}) },
+    },
   ];
   if (crumbs.length) graph.push({ "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: crumbs.map((crumb, i) => ({ "@type": "ListItem", position: i + 1, name: crumb.name, item: absoluteUrl(crumb.route) })) });
   const service = services.find(page => `/${page.slug}` === route);
-  if (service) graph.push({ "@type": "Service", "@id": `${url}#service`, url, name: service.badge, description: service.intro, serviceType: service.badge, areaServed: "Worldwide", provider: { "@id": organizationId }, mainEntityOfPage: { "@id": pageId } });
+  if (service) graph.push({ "@type": "Service", "@id": `${url}#service`, url, name: service.badge, description: service.intro, serviceType: service.badge, provider: { "@id": organizationId }, mainEntityOfPage: { "@id": pageId } });
+  if (service) { const webpage = graph.find(node => node["@id"] === pageId); if (webpage) webpage.mainEntity = { "@id": `${url}#service` }; }
   const product = PRODUCT_PAGES.find(page => `/${page.slug}` === route);
   const interactiveTool = getInteractiveTool(route.slice(1));
   const modelApplication = modelApplications[route.split("?")[0]];
@@ -143,8 +144,8 @@ export function pageGraph(route: string) {
   }
   if (/^\/(blog|playbooks|resources)\//.test(route) && page.source.includes("/details/")) {
     graph.push({ "@type": route.startsWith("/blog/") ? "Article" : "TechArticle", "@id": `${url}#article`, headline: page.title, description: page.description, url,
-      author: page.author ? { "@type": "Person", name: page.author } : { "@id": organizationId }, publisher: { "@id": organizationId }, mainEntityOfPage: { "@id": pageId },
-      ...(page.published ? { datePublished: page.published } : {}), ...(page.modified ? { dateModified: page.modified } : {}), ...(page.image ? { image: absoluteUrl(page.image) } : {}) });
+      publisher: { "@id": organizationId }, mainEntityOfPage: { "@id": pageId },
+      ...(page.published ? { datePublished: page.published } : {}), ...(page.image ? { image: absoluteUrl(page.image) } : {}) });
   }
   const faqs = pageFaqs(route);
   if (faqs.length) graph.push({ "@type": "FAQPage", "@id": `${url}#faq`, isPartOf: { "@id": pageId }, mainEntity: faqs.map(faq => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) });

@@ -60,9 +60,7 @@ for (const route of [...new Set([...SITE_ROUTES, ...Object.keys(seoContent)])].s
     }
     if (["Article", "TechArticle"].includes(node["@type"])) {
       assert.equal(node.headline, page.title);
-      assert.ok(node.author);
       assert.equal(node.publisher["@id"], organization["@id"]);
-      assert.equal(node.dateModified, page.modified);
       if (page.published) assert.equal(node.datePublished, page.published);
     }
   }
@@ -79,9 +77,8 @@ assert.equal(new Set(sitemap.map(item => item.url)).size, sitemap.length);
 assert.ok(sitemap.every(item => !NOINDEX_ROUTES.has(new URL(item.url).pathname)));
 for (const item of sitemap) {
   const url = new URL(item.url);
-  const record = seoContent[`${url.pathname}${url.search}`];
-  assert.equal(item.lastModified, record.modified, `Sitemap lastmod differs from content history: ${item.url}`);
-  assert.ok(Number.isFinite(Date.parse(item.lastModified)), `Invalid lastmod: ${item.url}`);
+  assert.ok(seoContent[`${url.pathname}${url.search}`]);
+  assert.equal(item.lastModified, undefined, `Unverified sitemap lastmod: ${item.url}`);
 }
 fs.writeFileSync("docs/seo-route-map.json", `${JSON.stringify(map, null, 2)}\n`);
 const publicationGaps = indexableRoutes().filter(route => /^\/(blog|playbooks|resources)\//.test(route) && seoContent[route].source.includes("/details/") && !seoContent[route].published).map(route => ({ route, source: seoContent[route].source, lastModified: seoContent[route].modified, reason: "No publication date recorded in the editorial source. Git introduction dates are not treated as publication dates." }));

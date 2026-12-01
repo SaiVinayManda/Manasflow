@@ -1,0 +1,9 @@
+.direct-answer { padding: 3rem 0; background: var(--background, #fff); }
+.direct-answer .mf-container { max-width: 900px; }
+.direct-answer h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.2; margin: 0 0 1rem; }
+.direct-answer p { font-size: 1.05rem; line-height: 1.7; margin: 0; }
+.direct-answer .direct-answer-meta { margin-top: 1rem; font-size: .875rem; }
+.direct-answer-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+.direct-answer-links a { text-decoration: underline; text-underline-offset: .2em; }
+.direct-answer-costs { margin-top: 1.5rem; border-collapse: collapse; width: 100%; }
+.direct-answer-costs th, .direct-answer-costs td { text-align: left; padding: .6rem; border-bottom: 1px solid currentColor; }

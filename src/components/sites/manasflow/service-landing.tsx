@@ -1,3 +1,5 @@
+import { DirectAnswer } from "@/components/seo/direct-answer";
+import { serviceAnswers } from "@/lib/direct-answers";
 import type { Metadata } from "next";
 import { ActionLink as Link } from "./booking-link";
 import { notFound } from "next/navigation";
@@ -181,6 +183,8 @@ export function ServiceLandingPage({ slug }: { slug: string }) {
         {!page.centered && <HeroPanel page={page} />}
       </div>
     </section>
+    {(serviceAnswers[page.slug] || []).map(answer => <DirectAnswer key={answer.question} {...answer} />)}
+    {page.slug === "ai-automation-agency" && <section className="direct-answer"><div className="mf-container"><h2>What determines automation costs?</h2><table className="direct-answer-costs"><thead><tr><th scope="col">Cost component</th><th scope="col">What determines it</th></tr></thead><tbody><tr><th scope="row">Development</th><td>Engineering time and workflow complexity</td></tr><tr><th scope="row">Integration</th><td>Connected systems and their interfaces</td></tr><tr><th scope="row">AI models</th><td>Usage and processing volume</td></tr><tr><th scope="row">Hosting</th><td>Infrastructure requirements</td></tr><tr><th scope="row">Maintenance</th><td>Monitoring, updates and support</td></tr></tbody></table></div></section>}
     <div className="service-principles" id="service-details"><div className="mf-container"><span><Code2 size={18} /> Your code. Your infrastructure.</span><span><ShieldCheck size={18} /> Production guardrails.</span><span><Workflow size={18} /> Built around your workflow.</span><span><Zap size={18} /> One accountable engineering team.</span></div></div>
     {page.sections.map((section, index) => <SourceSection key={`${section.title}-${index}`} section={section} index={index} page={page} />)}
     <RelevantOutcomes slug={page.slug} />

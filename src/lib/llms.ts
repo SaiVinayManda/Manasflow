@@ -21,6 +21,22 @@ function groupName(route: string) {
   return "Optional";
 }
 export async function llmsMarkdown(full = false) {
+  if (!full) {
+    const groups: [string, string[]][] = [
+      ["Company Information", ["/", "/contact", "/security"]],
+      ["Services", ["/services", "/ai-automation-agency", "/ai-agent-development", "/workflow-automation", "/engineer-placement", "/n8n-agency", "/saas-development-agency", "/marketing-automation-agency"]],
+      ["Knowledge and Resources", ["/blog", "/playbooks", "/industries", "/roi-calculator", "/blog/geo-optimization-for-ai-search"]],
+      ["Frequently Asked Questions", ["/faq"]],
+    ];
+    const sections = groups.map(([heading, routes]) => {
+      const entries = routes.filter(route => seoContent[route] && indexableRoutes().includes(route)).map(route => {
+        const page = seoContent[route];
+        return `- [${page.title.replace(/[\[\]\n]/g, " ")}](${absoluteUrl(route)}): ${page.description}`;
+      });
+      return `## ${heading}\n\n${entries.join("\n")}`;
+    });
+    return `${intro}\n${sections.join("\n\n")}\n\n## Additional index\n\n- [Sitemap](${site.url}/sitemap.xml): Canonical indexable URLs.\n`;
+  }
   const groups = ["Core Services", "Platform & Frameworks", "Free AI Tools", "AI Tools Directory", "Playbooks & Insights", "Optional"];
   const routes = indexableRoutes().filter(route => !route.includes("?"));
   const sections = await Promise.all(groups.map(async group => {
