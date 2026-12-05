@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Reveal } from "./shared";
 import "./detail-content.css";
 
 type Block = { kind: string; level?: number; text: string };
@@ -38,5 +37,5 @@ export function DetailContent({ blocks }: { blocks: Block[] }) {
     output.push(<BlockElement key={`block-${index}`} block={block} />);
   }
   flush();
-  return <div className="mf-detail-body"><Reveal><div className="mf-detail-prose">{output}</div></Reveal></div>;
+  return <div className="mf-detail-body"><div className="mf-detail-prose">{output}</div></div>;
 }
