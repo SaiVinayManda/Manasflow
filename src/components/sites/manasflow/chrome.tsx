@@ -15,6 +15,7 @@ import type { LucideIcon } from "lucide-react";
 import { Badge, Reveal, SiteImage } from "./shared";
 import { WhatsAppLink } from "./whatsapp-contact";
 import { trackEvent } from "@/lib/analytics";
+import { createSubmissionKey } from "@/lib/attribution";
 import { WHATSAPP_DISPLAY_PHONE } from "@/lib/contact";
 import { site } from "@/lib/site";
 import { agencyLinks, crmLinks, freeToolLinks as freeTools, productLinks, resourceGroups, serviceGroups, serviceLinks, solutionLinks as solutions } from "@/data/manasflow/navigation";
@@ -114,10 +115,18 @@ export function Newsletter({ compact = false, formOnly = false, headingLevel = 3
   const [status, setStatus] = useState<"idle" | "submitting" | "subscribed" | "draft" | "error">("idle");
   const [error, setError] = useState("");
   const emailId = useId();
+  const loadedAtRef = useRef<number>(0);
+  const keyRef = useRef<string>("");
+  function markStart() {
+    if (!loadedAtRef.current) loadedAtRef.current = Date.now();
+    if (!keyRef.current) keyRef.current = createSubmissionKey("news");
+  }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const cleaned = email.trim();
     if (!cleaned) return;
+    const formData = new FormData(event.currentTarget);
+    const trap = String(formData.get("contact_trap") || "");
     setStatus("submitting");
     setError("");
     const openFallback = () => {
@@ -130,20 +139,28 @@ export function Newsletter({ compact = false, formOnly = false, headingLevel = 3
       const response = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: cleaned }),
+        body: JSON.stringify({
+          email: cleaned,
+          marketingConsent: true,
+          source: compact ? "footer" : "inline",
+          contact_trap: trap,
+          formLoadedAt: loadedAtRef.current,
+          idempotencyKey: keyRef.current,
+        }),
       });
       const result = (await response.json().catch(() => ({}))) as { ok?: boolean; fallback?: string; error?: string };
       if (response.ok && result.ok) {
-        trackEvent("newsletter_signup", { source: compact ? "footer" : "inline" });
+        trackEvent("newsletter_signup", { source: compact ? "footer" : "inline" }, { eventId: keyRef.current });
+        keyRef.current = createSubmissionKey("news");
         setStatus("subscribed");
         setEmail("");
         return;
       }
       if (result.fallback === "mailto") {
-        trackEvent("newsletter_signup", { source: compact ? "footer_mailto" : "inline_mailto" });
         openFallback();
         return;
       }
+      trackEvent("form_error", { form_name: "newsletter", status: response.status });
       setStatus("error");
       setError(result.error || "Unable to subscribe right now. Please email info@manasflow.com.");
     } catch {
@@ -153,15 +170,16 @@ export function Newsletter({ compact = false, formOnly = false, headingLevel = 3
   const helperText = status === "error"
     ? error
     : status === "subscribed"
-      ? "You’re subscribed to the weekly ManasFlow automation brief."
+      ? "You’re subscribed to the weekly ManasFlow automation brief. Unsubscribe anytime."
       : status === "draft"
         ? "Direct signup is offline here, so your email app opened with your request."
-        : "Weekly teardowns and playbooks. No spam, unsubscribe anytime.";
+        : "Separate marketing opt-in for weekly teardowns. Unsubscribe anytime via /api/newsletter/unsubscribe.";
   return <div className={`mf-newsletter ${compact ? "mf-newsletter-compact" : ""}`}>
     {!compact && !formOnly && <p className="mf-news-kicker">Free weekly brief</p>}
     {!formOnly && <><Heading className="mf-newsletter-title">{compact ? "Stay tuned" : "Steal our production automations"}</Heading>
       <p>{compact ? "Get the latest automation insights, playbooks, and case studies delivered to your inbox. No spam, ever." : "The exact n8n flows, Claude Code setups, and prompts we ship for clients, broken down step by step. No spam, unsubscribe anytime."}</p></>}
-    <form onSubmit={submit}>
+    <form onSubmit={submit} onFocusCapture={markStart}>
+      <input name="contact_trap" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }} />
       <div className="mf-news-input">
         <label className="mf-sr-only" htmlFor={emailId}>Email address</label>
         <input id={emailId} type="email" autoComplete="email" value={email} onChange={(event) => { setEmail(event.target.value); setStatus("idle"); setError(""); }} placeholder={compact ? "Enter your email" : "you@company.com"} required />
@@ -177,7 +195,7 @@ function FooterColumn({ title, links, children, className = "" }: { title: strin
   return <div className={`mf-footer-cell ${className}`}><p className="mf-menu-label">{title}</p><div className="mf-footer-cell-content">{links && <ul>{links.map(([label, href]) => <li key={label}><Link href={href}>{label}</Link></li>)}</ul>}{children}</div></div>;
 }
 
-const resourceLinks: FooterLink[] = [["Workflows", "/workflows"], ["AI Tools Directory", "/ai-tools"], ["Bot Directory", "/bot-directory"], ["Skills & Agents", "/skills"], ["Industries", `/industries`], ["Blog", `/blog`], ["Case Studies", `/case-studies`], ["Playbooks", `/playbooks`], ["Courses", `/courses`], ["FAQ", "/faq"], ["Contact Us", "/contact"], ["Careers", "/careers"]];
+const resourceLinks: FooterLink[] = [["Workflows", "/workflows"], ["Automation Demo", "/automation-demo"], ["Solutions Advisor", "/advisor"], ["AI Tools Directory", "/ai-tools"], ["Bot Directory", "/bot-directory"], ["Skills & Agents", "/skills"], ["Security & Delivery", "/security"], ["Industries", `/industries`], ["Blog", `/blog`], ["Case Studies", `/case-studies`], ["Playbooks", `/playbooks`], ["Courses", `/courses`], ["FAQ", "/faq"], ["Contact Us", "/contact"], ["Careers", "/careers"]];
 const summaries = [
   ["Directory", "689246be4a5f38523c0c038a_chat-gpt-summary.svg", "/directory"],
   ["Compare", "689246be2ac20799fd1b6571_claude-summary.svg", "/ai-model-comparison"],

@@ -1,3 +1,5 @@
+import { DirectAnswer } from "@/components/seo/direct-answer";
+import industryData from "@/data/manasflow/industries.json";
 import type { Metadata } from "next";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -64,8 +66,11 @@ async function DetailPage({ params }: Props) {
     const filename = `${Buffer.from(route).toString("base64url")}.json`;
     content = JSON.parse(await readFile(path.join(process.cwd(), "src/data/manasflow/details", filename), "utf8")) as typeof content;
   } catch { notFound(); }
+  const industry = industryData.industries.find(item => item.href === route);
+  const answer = route === "/blog/geo-optimization-for-ai-search" ? { question: "How can businesses appear in AI-generated answers?", answer: "Businesses can improve their chances by publishing clear, accurate answers to relevant questions, supporting claims with credible evidence and making pages accessible to search engines. Visibility is not guaranteed: AI systems select and synthesize sources in different ways." } : route === "/case-studies/customer-support-automation" || route === "/blog/ai-customer-support-agent-development" ? { question: "Can AI resolve customer enquiries without human intervention?", answer: "AI can resolve some routine enquiries when it has reliable information and permission to take the required actions. Complex, uncertain or sensitive cases should be routed to a person, with monitoring and an escalation path." } : industry ? { question: `How can AI automation help ${industry.label.toLowerCase()}?`, answer: industry.summary } : null;
   return <article className="mf-detail-page">
     <SubpageHero badge={route.split("/")[1]?.replaceAll("-", " ") || "ManasFlow"} title={summary.title} description={summary.description} />
+    {answer && <DirectAnswer {...answer} />}
     <DetailContent blocks={content.blocks.filter((block, index) => !(index === 0 && block.kind === "heading" && block.level === 1))} />
     <nav className="mf-detail-related" aria-label="Related pages"><Link href="/blog">Blog</Link><Link href="/playbooks">Playbooks</Link><Link href="/industries">Industries</Link><Link href="/case-studies">Case studies</Link></nav>
     <PageCallout />

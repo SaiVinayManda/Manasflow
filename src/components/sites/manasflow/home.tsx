@@ -173,9 +173,10 @@ function BuiltToShip() {
   </div></section>;
 }
 
-export function ManasFlowHome() {
+export function ManasFlowHome({ directAnswer }: { directAnswer?: React.ReactNode }) {
   return <div className="manasflow-home">
     <Hero />
+    {directAnswer}
     <Partners />
     <AutomationSpotlight />
     <CallStrip />
