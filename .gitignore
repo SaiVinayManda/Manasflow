@@ -5,6 +5,8 @@ node_modules/
 
 # Build
 .next/
+.open-next/
+.wrangler/
 out/
 build/
 dist/
@@ -15,6 +17,7 @@ dist/
 .env.development.local
 .env.test.local
 .env.production.local
+.dev.vars*
 
 # Debug
 npm-debug.log*
