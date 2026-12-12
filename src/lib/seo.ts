@@ -24,8 +24,9 @@ export type Breadcrumb = { name: string; route: string };
 type JsonValue = string | number | boolean | JsonValue[] | { [key: string]: JsonValue };
 export type SchemaNode = { [key: string]: JsonValue };
 export const seoContent: Record<string, SeoContent> = contentData;
+const cachedIndexableRoutes = Object.keys(seoContent).filter(route => canonicalRoute(route) === route && !NOINDEX_ROUTES.has(route));
 export const absoluteUrl = (route: string) => new URL(canonicalRoute(route), site.url).href;
-export const indexableRoutes = () => Object.keys(seoContent).filter(route => canonicalRoute(route) === route && !NOINDEX_ROUTES.has(route));
+export const indexableRoutes = () => cachedIndexableRoutes;
 export function pageBreadcrumbs(route: string): Breadcrumb[] {
   route = canonicalRoute(route);
   if (route === "/") return [];

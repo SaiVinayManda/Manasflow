@@ -130,10 +130,10 @@ export function SolutionsAdvisor() {
                     : "Flexible self-hosted core (n8n / MCP) or customer-owned cloud stack, decided during your 30-min scoping session."}
               </p>
               <strong>Verified Reference Patterns</strong>
-              {matchedClients.map(client => (
-                <p key={client.name} style={{ margin: "4px 0" }}>
+              {matchedClients.map((client, index) => (
+                <p key={`${client.descriptor}-${index}`} style={{ margin: "4px 0" }}>
                   <Check size={14} style={{ display: "inline", marginRight: 6 }} aria-hidden="true" />
-                  <strong>{client.name}</strong> ({client.descriptor}): {client.results[0]}
+                  <strong>{client.descriptor}:</strong> {client.results[0]}
                 </p>
               ))}
             </div>

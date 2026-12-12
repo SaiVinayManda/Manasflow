@@ -22,14 +22,8 @@
 .mf-case-pattern-filters button[aria-pressed="true"] { color: white; border-color: var(--primary-purple); background: var(--primary-purple); }
 .mf-case-client-grid { margin-top: 32px; column-count: 1; column-gap: 24px; }
 .mf-case-client-card { display: inline-block; width: 100%; break-inside: avoid; padding: 20px; margin-bottom: 24px; background: var(--card); border: 1px solid var(--border); }
-.mf-case-client-card header { display: flex; align-items: flex-start; gap: 12px; }
-.mf-case-client-card header>div { min-width: 0; }
-.mf-case-client-logo,.mf-case-client-initials { width: 48px; height: 48px; flex-shrink: 0; border: 1px solid var(--border); }
-.mf-case-client-logo { object-fit: contain; padding: 4px; background: white; }
-.mf-case-client-initials { display: flex; align-items: center; justify-content: center; background: var(--muted); font-size: 14px; font-weight: 600; }
-.mf-case-client-card h3 { font-size: 18px; line-height: 1.25; font-weight: 600; }
-.mf-case-client-card header p { color: var(--muted-foreground); font-size: 12px; line-height: 16px; }
-.mf-case-client-pattern { display: inline-block; padding: 2px 8px; margin-top: 12px; background: var(--muted); font-size: 11px; line-height: 16.5px; color: var(--muted-foreground); }
+.mf-case-client-card h3 { margin-top: 10px; font-size: 17px; line-height: 1.35; font-weight: 600; }
+.mf-case-client-pattern { display: inline-block; padding: 2px 8px; background: var(--muted); font-size: 11px; line-height: 16.5px; color: var(--muted-foreground); }
 .mf-case-client-need { margin-top: 12px; font-size: 14px; line-height: 20px; }
 .mf-case-client-card ul { list-style: none; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--border); font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
 .mf-case-client-card li { display: flex; gap: 8px; }

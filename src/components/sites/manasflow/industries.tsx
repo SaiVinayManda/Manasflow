@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 import { ArrowRight, ArrowUpRight, Bot, CheckCircle2, Database, GitBranch, Layers3, Network, ShieldCheck, Sparkles, Workflow } from "lucide-react";
 import data from "@/data/manasflow/industries.json";
-import { Badge, Reveal, SiteImage } from "./shared";
+import { Badge, Reveal } from "./shared";
 import { SubpageHero } from "./subpage-shared";
 import { trackEvent } from "@/lib/analytics";
 import { createSubmissionKey, getAttribution } from "@/lib/attribution";
@@ -148,7 +148,6 @@ export function IndustriesPage() {
   return <div className="mf-industries-page">
     <SubpageHero badge="Industry Playbooks" title={<>Use cases built for teams that need <span className="accent">revenue-ready automations</span></>} description="Select your industry to instantly see the automations, playbooks, and outcomes we deliver - no scrolling required.">
       <Link className="mf-industry-hero-link" href="/contact">Book a Strategy Session<ArrowUpRight size={20} /></Link>
-      <div className="mf-industry-trust"><p>Industries we ship for</p><div>{data.logos.map((logo) => <SiteImage key={logo.alt} name={logo.local} alt={logo.alt} />)}</div></div>
     </SubpageHero>
     <section className="mf-industry-selector"><div className="mf-container">
       <div className="mf-industry-mobile-tabs" role="tablist" aria-label="Select industry" aria-orientation="horizontal" onKeyDown={tabKey}>{data.industries.map((item, index) => <button key={item.slug} role="tab" aria-selected={selected === index} aria-controls="industry-panel" tabIndex={selected === index ? 0 : -1} onClick={() => setSelected(index)}>{item.label}</button>)}</div>

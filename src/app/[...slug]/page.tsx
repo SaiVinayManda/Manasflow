@@ -1,7 +1,6 @@
 import { DirectAnswer } from "@/components/seo/direct-answer";
 import industryData from "@/data/manasflow/industries.json";
 import type { Metadata } from "next";
-import { readFile } from "node:fs/promises";
 import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,6 +9,7 @@ import { PageSeo } from "@/components/seo/page-seo";
 import { canonicalRoute } from "@/lib/seo-routes";
 import { seoContent } from "@/lib/seo";
 import { readdirSync } from "node:fs";
+import { loadDetailContent } from "@/lib/details-loader";
 import { PageCallout, SubpageHero } from "@/components/sites/manasflow/subpage-shared";
 import { DetailContent } from "@/components/sites/manasflow/detail-content";
 import detailIndex from "@/data/manasflow/details-index.json";
@@ -61,11 +61,8 @@ async function DetailPage({ params }: Props) {
   if (route === "/models/compare") return <ModelDirectory />;
   const summary = routes.get(route);
   if (!summary) notFound();
-  let content: { blocks: { kind: string; level?: number; text: string }[] };
-  try {
-    const filename = `${Buffer.from(route).toString("base64url")}.json`;
-    content = JSON.parse(await readFile(path.join(process.cwd(), "src/data/manasflow/details", filename), "utf8")) as typeof content;
-  } catch { notFound(); }
+  const content = await loadDetailContent(route);
+  if (!content) notFound();
   const industry = industryData.industries.find(item => item.href === route);
   const answer = route === "/blog/geo-optimization-for-ai-search" ? { question: "How can businesses appear in AI-generated answers?", answer: "Businesses can improve their chances by publishing clear, accurate answers to relevant questions, supporting claims with credible evidence and making pages accessible to search engines. Visibility is not guaranteed: AI systems select and synthesize sources in different ways." } : route === "/case-studies/customer-support-automation" || route === "/blog/ai-customer-support-agent-development" ? { question: "Can AI resolve customer enquiries without human intervention?", answer: "AI can resolve some routine enquiries when it has reliable information and permission to take the required actions. Complex, uncertain or sensitive cases should be routed to a person, with monitoring and an escalation path." } : industry ? { question: `How can AI automation help ${industry.label.toLowerCase()}?`, answer: industry.summary } : null;
   return <article className="mf-detail-page">

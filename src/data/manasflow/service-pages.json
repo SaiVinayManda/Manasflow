@@ -18833,8 +18833,8 @@
       {
         "title": "Teams That Ship With Our Engineers",
         "body": [
-          "Client Reviews",
-          "Including Roald Larsen (CEO, Untaylored) and Connor Miller (Technical Director, Uniworx), two of the technical leads our engineers have embedded with directly."
+          "Engineering Delivery",
+          "Technical leads across B2B SaaS, EdTech, and agency teams that our forward-deployed engineers have embedded with directly."
         ],
         "cards": [],
         "items": [],
@@ -18843,7 +18843,7 @@
         "links": [],
         "figures": [
           {
-            "label": "Ana María Martínez - CEO at EasyClick",
+            "label": "Embedded engineering delivery across agency and SaaS teams",
             "aspect": "square",
             "split": false,
             "first": false,

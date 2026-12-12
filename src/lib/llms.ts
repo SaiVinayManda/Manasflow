@@ -1,5 +1,4 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { loadDetailContent } from "./details-loader";
 import { absoluteUrl, indexableRoutes, seoContent } from "./seo";
 import { pageBreadcrumbs } from "./seo";
 import { site } from "./site";
@@ -46,8 +45,8 @@ export async function llmsMarkdown(full = false) {
       if (!full) return `- [${title}](${absoluteUrl(route)}): ${page.description}`;
       let body = "";
       if (page.source.includes("/details/")) {
-        const detail: { blocks: { kind: string; level?: number; text: string }[] } = JSON.parse(await readFile(path.join(process.cwd(), "src/data/manasflow/details", `${Buffer.from(route).toString("base64url")}.json`), "utf8"));
-        body = detail.blocks.filter(block => !(block.kind === "heading" && block.level === 1)).slice(0, 16).map(block => block.kind === "heading" ? `#### ${block.text}` : block.kind === "list" ? `- ${block.text}` : block.text).join("\n\n");
+        const detail = await loadDetailContent(route);
+        if (detail) body = detail.blocks.filter(block => !(block.kind === "heading" && block.level === 1)).slice(0, 16).map(block => block.kind === "heading" ? `#### ${block.text}` : block.kind === "list" ? `- ${block.text}` : block.text).join("\n\n");
       }
       const service = services.find(item => `/${item.slug}` === route);
       if (service) body = [service.intro, ...service.sections.map(section => `#### ${section.title}\n\n${section.body.join("\n\n")}\n\n${section.steps.map(step => `- ${step}`).join("\n")}`)].join("\n\n");

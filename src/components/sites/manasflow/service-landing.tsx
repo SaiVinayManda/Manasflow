@@ -140,11 +140,10 @@ function RelevantOutcomes({ slug }: { slug: string }) {
           <p>Examples of verified client engagements delivered under the {targetPattern.toLowerCase()} pattern.</p>
         </div>
         <div className="service-outcomes-grid">
-          {matched.map(client => (
-            <article key={client.name} className="service-outcome-card">
+          {matched.map((client, index) => (
+            <article key={`${client.descriptor}-${index}`} className="service-outcome-card">
               <div className="service-outcome-head">
-                <strong>{client.name}</strong>
-                <span>{client.descriptor}</span>
+                <strong>{client.descriptor}</strong>
               </div>
               <p>{client.need}</p>
               <ul>

@@ -26,7 +26,7 @@ function Hero() {
             <svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2,7 Q50,3 75,6 T150,7 Q200,10 250,5 T298,7" /></svg>
           </small></h1>
           <p className="hero-description">We embed a forward deployed engineer inside your team who learns how the work actually happens, then builds custom AI agents and workflow automations that take repetitive tasks off your plate.</p>
-          <div className="hero-actions"><CallButton href="/consultation">Get Your Free Automation Roadmap</CallButton><CallButton href="/case-studies" secondary>Explore Client Results</CallButton></div>
+          <div className="hero-actions"><CallButton href="/consultation">Get Your Free Automation Roadmap</CallButton></div>
           <p className="hero-commitment">Free · {site.stats.consultationMinutes} minutes · {site.stats.companiesShipped} companies shipped</p>
           <div className="hero-secondary-links">
             <Link href="/roi-calculator" className="hero-newsletter">Estimate your automation ROI →</Link>
