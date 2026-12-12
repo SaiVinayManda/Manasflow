@@ -17,6 +17,11 @@
   "images": {
     "binding": "IMAGES"
   },
+  "vars": {
+    "CONTACT_TO_EMAIL": "info@manasflow.com",
+    "RESEND_FROM_EMAIL": "ManasFlow <noreply@manasflow.com>",
+    "RESEND_ENABLE_CONFIRMATION": "false"
+  },
   "observability": {
     "enabled": true
   }
