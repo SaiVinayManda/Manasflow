@@ -91,5 +91,9 @@ export default async function SeoDetailPage({ params }: Props) {
   const route = `/${(await params).slug.join("/")}`;
   const canonical = canonicalRoute(route);
   if (canonical !== route) permanentRedirect(canonical);
+  if (!seoContent[canonical] && /-\d+$/.test(route)) {
+    const baseTarget = canonicalRoute(route.replace(/-\d+$/, ""));
+    if (baseTarget !== route && seoContent[baseTarget]) permanentRedirect(baseTarget);
+  }
   return <PageSeo route={route}><DetailPage params={params} /></PageSeo>;
 }

@@ -7,6 +7,7 @@ import { ArrowRight, ArrowUpRight, Bot, Check, Code2, GitBranch, Layers3, Shield
 import pageData from "@/data/manasflow/service-pages.json";
 import caseStudiesData from "@/data/manasflow/case-studies.json";
 import { pageMetadata } from "@/lib/metadata";
+import { canonicalRoute } from "@/lib/seo-routes";
 import { Badge, CallButton, Reveal } from "./shared";
 import { ContactBooking } from "./company-pages";
 import "./service-landing.css";
@@ -111,7 +112,7 @@ function SourceSection({ section, index, page }: { section: ServiceSection; inde
       {section.steps.length > 0 && <ol className="service-step-list">{section.steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span>{step}</li>)}</ol>}
       {section.items.length > 0 && <ul className="service-checklist">{section.items.map((item, index) => <li key={`${item}-${index}`}><Check size={18} aria-hidden="true" /><span>{item}</span></li>)}</ul>}
       {section.tables.map((table, index) => <div className="service-table-scroll" key={index}><table><thead><tr>{table.headers.map((header, index) => <th scope="col" key={`${header}-${index}`}>{header}</th>)}</tr></thead><tbody>{table.rows.map((row, index) => <tr key={index}>{row.map((cell, index) => index === 0 ? <th key={index} scope="row">{cell}</th> : <td key={index}>{cell}</td>)}</tr>)}</tbody></table></div>)}
-      {section.links.length > 0 && <nav className="service-section-links" aria-label={`${section.title} resources`}>{section.links.map((link, index) => <Link href={link.href} key={`${link.href}-${index}`}>{link.label}<ArrowUpRight size={15} aria-hidden="true" /></Link>)}</nav>}
+      {section.links.length > 0 && <nav className="service-section-links" aria-label={`${section.title} resources`}>{section.links.map((link, index) => <Link href={canonicalRoute(link.href)} key={`${link.href}-${index}`}>{link.label}<ArrowUpRight size={15} aria-hidden="true" /></Link>)}</nav>}
       </div>
       {figure && <Reveal className={`service-section-figure${figure.split ? " service-section-figure-split" : ""}`}><ServiceDiagram figure={figure} section={section} page={page} /></Reveal>}
     </div>

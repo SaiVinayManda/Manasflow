@@ -66,7 +66,7 @@ export const serviceGroups: NavigationGroup[] = [
   { title: "Build", links: [
     { label: "SaaS MVP Development", detail: "A working product from idea to launch", href: "/saas-mvp-development" },
     { label: "OpenClaw & NemoClaw Setup", detail: "Configure and connect your AI stack", href: "/openclaw-nemoclaw-setup" },
-    { label: "Claude Code Security Audit", detail: "Review your AI development environment", href: "/services/claude-code-security-audit" },
+    { label: "Claude Code Security Audit", detail: "Review your AI development environment", href: "/claude-code-security-audit" },
   ] },
   { title: "Grow", links: [
     { label: "Engineer Placement", detail: "AI-native engineering in your team", href: "/engineer-placement" },
