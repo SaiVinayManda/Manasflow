@@ -1,6 +1,6 @@
 .mf-service-page { overflow-x: clip; }
 .service-hero { position: relative; isolation: isolate; min-height: 88vh; border-bottom: 1px solid var(--border); }
-.service-hero-background { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 55% 70% at 25% 50%, var(--background) 0%, #0f0f15e6 45%, #0f0f1573 80%, transparent 100%), linear-gradient(var(--background), transparent 25%), url('/sites/manasflow/hero-pixel-mountains.webp') center/cover; opacity: .7; }
+.service-hero-background { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 55% 70% at 25% 50%, var(--background) 0%, #0f0f15e6 45%, #0f0f1573 80%, transparent 100%), linear-gradient(var(--background), transparent 25%), url('/sites/manasflow/hero-ai-workflow.webp') center/cover no-repeat; opacity: .95; }
 .service-hero-background::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#80808012 1px, transparent 1px), linear-gradient(90deg, #80808012 1px, transparent 1px); background-size: 24px 24px; }
 .service-hero-grid { display: grid; gap: 48px; align-items: center; padding-block: 128px 72px; }
 .service-hero-copy { min-width: 0; max-width: 800px; }

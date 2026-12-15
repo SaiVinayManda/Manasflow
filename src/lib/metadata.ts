@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "./site";
-import { canonicalRoute, NOINDEX_ROUTES } from "./seo-routes";
+import { canonicalRoute, isPaginatedRoute, NOINDEX_ROUTES } from "./seo-routes";
 import content from "@/data/manasflow/seo-content.json";
 import hubMetadataData from "@/data/manasflow/hub-metadata.json";
 import { getToolProduct, toolCardUrl } from "./tool-products";
@@ -14,11 +14,12 @@ export function pageMetadata(title: string, description: string, route: string):
   const socialImage = tool ? toolCardUrl(tool.slug) : "/sites/manasflow/social-card.png";
   const pageTitle = `${(hub?.title || record?.seoTitle || title).replace(/\s*\|\s*ManasFlow$/i, "")} | ${site.name}`;
   const summary = hub?.description || record?.seoDescription || description || record?.description || `${title}. Explore practical AI automation resources, implementation guidance, and engineering with ${site.name}.`;
+  const noindex = NOINDEX_ROUTES.has(route) || isPaginatedRoute(route);
   return {
     title: { absolute: pageTitle },
     description: summary,
     alternates: { canonical: url },
-    robots: NOINDEX_ROUTES.has(route) ? { index: false, follow: true } : { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    robots: noindex ? { index: false, follow: true } : { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
     openGraph: {
       type: "website",
       siteName: site.name,

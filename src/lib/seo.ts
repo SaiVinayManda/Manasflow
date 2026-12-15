@@ -10,7 +10,7 @@ import { PRODUCT_PAGES } from "@/data/manasflow/products";
 import { productLinks } from "@/data/manasflow/navigation";
 import hubs from "@/data/manasflow/hub-metadata.json";
 import { getInteractiveTool } from "./interactive-tool-data";
-import { canonicalRoute, NOINDEX_ROUTES } from "./seo-routes";
+import { canonicalRoute, isPaginatedRoute, NOINDEX_ROUTES } from "./seo-routes";
 import { site } from "./site";
 import { WHATSAPP_PHONE, WHATSAPP_PROFILE_URL } from "./contact";
 
@@ -24,7 +24,7 @@ export type Breadcrumb = { name: string; route: string };
 type JsonValue = string | number | boolean | JsonValue[] | { [key: string]: JsonValue };
 export type SchemaNode = { [key: string]: JsonValue };
 export const seoContent: Record<string, SeoContent> = contentData;
-const cachedIndexableRoutes = Object.keys(seoContent).filter(route => canonicalRoute(route) === route && !NOINDEX_ROUTES.has(route));
+const cachedIndexableRoutes = Object.keys(seoContent).filter(route => canonicalRoute(route) === route && !NOINDEX_ROUTES.has(route) && !isPaginatedRoute(route));
 export const absoluteUrl = (route: string) => new URL(canonicalRoute(route), site.url).href;
 export const indexableRoutes = () => cachedIndexableRoutes;
 export function pageBreadcrumbs(route: string): Breadcrumb[] {
@@ -34,7 +34,8 @@ export function pageBreadcrumbs(route: string): Breadcrumb[] {
   if (!page) return [];
   let parent: Breadcrumb | undefined;
   if (services.some(page => `/${page.slug}` === route)) parent = { name: "Services", route: "/services" };
-  else if (PRODUCT_PAGES.some(page => `/${page.slug}` === route)) parent = { name: "Platform", route: "/platform" };
+  else if (PRODUCT_PAGES.some(page => `/${page.slug}` === route) || route === "/philosophy") parent = { name: "Platform", route: "/platform" };
+  else if (["/resources", "/claude-md-examples", "/grok-bot-examples", "/jev-builds"].includes(route)) parent = { name: "Playbooks", route: "/playbooks" };
   else if (route.includes("?page=") && !route.startsWith("/blog")) parent = { name: seoContent[route.split("?")[0]].title, route: route.split("?")[0] };
   else if (getInteractiveTool(route.slice(1)) || ["/directory", "/ai-model-comparison", "/ai-model-pricing-index"].includes(route)) parent = { name: "Free Tools", route: "/tools" };
   else if (route.startsWith("/ai-tools/")) parent = { name: "AI Tools", route: "/ai-tools" };

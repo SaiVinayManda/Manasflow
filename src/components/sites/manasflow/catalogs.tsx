@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Newsletter } from "./chrome";
 import { Badge, Reveal } from "./shared";
+import { visiblePageNumbers } from "@/lib/pagination";
 import "./catalogs.css";
 
 export type BlogCard = {
@@ -207,9 +208,15 @@ export function BlogCatalog({
             ) : (
               <span aria-disabled="true">Previous</span>
             )}
-            <span className="mf-current-page" aria-current="page">
-              Page {page} of {totalPages}
-            </span>
+            {visiblePageNumbers(page, totalPages).map((item, idx) =>
+              item === "ellipsis" ? (
+                <span key={`e-${idx}`} className="mf-page-ellipsis" aria-hidden="true">…</span>
+              ) : item === page ? (
+                <span key={item} className="mf-current-page" aria-current="page">{item}</span>
+              ) : (
+                <Link key={item} href={item === 1 ? "/blog" : `/blog?page=${item}`}>{item}</Link>
+              ),
+            )}
             {page < totalPages ? (
               <Link rel="next" href={`/blog?page=${page + 1}`}>
                 Next

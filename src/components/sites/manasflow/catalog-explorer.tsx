@@ -56,24 +56,72 @@ function AiToolsDirectory() {
     </div></div>;
 }
 
+function relatedBotsFor(text: string, count = 3): BotTemplate[] {
+  const words = [...new Set(text.toLowerCase().split(/[^a-z0-9]+/).filter(word => word.length > 2))];
+  return [...catalogs.bots]
+    .map((bot, index) => {
+      const hay = `${bot.name} ${bot.description} ${bot.category} ${bot.categoryTitle} ${bot.integrations.join(" ")}`.toLowerCase();
+      const score = words.reduce((sum, word) => sum + (hay.includes(word) ? 1 : 0), 0);
+      return { bot, score, index };
+    })
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, count)
+    .map(item => item.bot);
+}
+
 function ToolCategory({ category }: { category: Category }) {
   const [query, setQuery] = useState("");
-  const tools = catalogs.tools.filter(tool => tool.categories.includes(category.slug) && `${tool.name} ${tool.description}`.toLowerCase().includes(query.toLowerCase().trim()));
-  return <article className="mf-ecosystem-page"><header className="mf-ecosystem-detail-hero"><div className="mf-container"><Breadcrumb parent="AI Tools" parentHref="/ai-tools" title={category.title} /><h1>Best {category.title}</h1><p>{category.description}</p><span className="mf-ecosystem-kicker">{category.tools.length} TOOLS · MANASFLOW DIRECTORY</span></div></header><div className="mf-container mf-ecosystem-detail-content"><CategoryNote category={category} /><div className="mf-ecosystem-search mf-ecosystem-category-search"><Search size={18} /><input aria-label={`Search ${category.title}`} type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={`Search ${category.title.toLowerCase()}...`} /><span aria-live="polite">{tools.length} results</span></div><div className="mf-ecosystem-tool-grid">{tools.map(tool => <ToolCard key={tool.route} tool={tool} headingLevel={2} />)}</div>{tools.length === 0 && <EmptyResults reset={() => setQuery("")} />}<CatalogCallout /><Link className="mf-ecosystem-back" href="/ai-tools"><ArrowLeft size={15} />Browse all AI tool categories</Link></div></article>;
+  const allCategoryTools = catalogs.tools.filter(tool => tool.categories.includes(category.slug));
+  const tools = allCategoryTools.filter(tool => `${tool.name} ${tool.description}`.toLowerCase().includes(query.toLowerCase().trim()));
+  const matchedBots = relatedBotsFor(`${category.title} ${category.description} ${allCategoryTools.map(tool => tool.name).join(" ")}`, 3);
+  return <article className="mf-ecosystem-page"><header className="mf-ecosystem-detail-hero"><div className="mf-container"><Breadcrumb parent="AI Tools" parentHref="/ai-tools" title={category.title} /><h1>Best {category.title}</h1><p>{category.description}</p><span className="mf-ecosystem-kicker">{category.tools.length} TOOLS · MANASFLOW DIRECTORY</span></div></header><div className="mf-container mf-ecosystem-detail-content"><CategoryNote category={category} /><div className="mf-ecosystem-search mf-ecosystem-category-search"><Search size={18} /><input aria-label={`Search ${category.title}`} type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={`Search ${category.title.toLowerCase()}...`} /><span aria-live="polite">{tools.length} results</span></div><div className="mf-ecosystem-tool-grid">{tools.map(tool => <ToolCard key={tool.route} tool={tool} headingLevel={2} />)}</div>{tools.length === 0 && <EmptyResults reset={() => setQuery("")} />}
+    <section className="mf-ecosystem-detail-section mf-ecosystem-tool-compare"><h2>Compare {category.title}</h2><p>{category.description} Review the listed options side by side by primary focus and official domain before planning an integration.</p><div className="mf-ecosystem-table-scroll"><table><thead><tr><th scope="col">Tool</th><th scope="col">Primary Focus</th><th scope="col">Domain</th></tr></thead><tbody>{allCategoryTools.map(item => <tr key={item.route}><th scope="row"><Link href={item.route}>{item.name}</Link></th><td>{item.description}</td><td>{item.domain || "Official portal"}</td></tr>)}</tbody></table></div></section>
+    {matchedBots.length > 0 && <section className="mf-ecosystem-detail-section"><h2>Workflow templates related to {category.title}</h2><div className="mf-ecosystem-bot-grid">{matchedBots.map(bot => <BotCard key={bot.route} bot={bot} headingLevel={3} />)}</div></section>}
+    <CatalogCallout /><Link className="mf-ecosystem-back" href="/ai-tools"><ArrowLeft size={15} />Browse all AI tool categories</Link></div></article>;
 }
 
 function ToolDetail({ tool }: { tool: Tool }) {
-  const category = catalogs.categories.find(item => item.slug === tool.categories[0]);
+  const toolCategories = catalogs.categories.filter(item => tool.categories.includes(item.slug));
+  const category = toolCategories[0];
   const related = catalogs.tools.filter(item => item.route !== tool.route && item.categories.some(value => tool.categories.includes(value))).slice(0, 6);
-  return <article className="mf-ecosystem-page"><header className="mf-ecosystem-detail-hero"><div className="mf-container"><Breadcrumb parent="AI Tools" parentHref="/ai-tools" title={tool.name} /><div className="mf-ecosystem-tags">{tool.categories.map(value => <Link key={value} href={`/ai-tools/category/${value}`}>{catalogs.categories.find(item => item.slug === value)?.title}</Link>)}</div><h1>{tool.name}</h1><p>{tool.description}</p><div className="mf-ecosystem-hero-actions">{tool.website && <a href={tool.website} target="_blank" rel="noopener noreferrer">Visit {tool.domain}<ExternalLink size={16} /></a>}<Link href="/consultation">Discuss an integration<ArrowUpRight size={16} /></Link></div></div></header><div className="mf-container mf-ecosystem-detail-content"><div className="mf-ecosystem-detail-layout"><div><section className="mf-ecosystem-detail-section"><h2>Where it fits</h2><p>{tool.description}</p>{category && <p>{category.description}</p>}</section><section className="mf-ecosystem-detail-section"><h2>Before you choose a tool</h2><ul className="mf-ecosystem-checklist"><li><Check size={17} />Define the specific task and the data the tool needs.</li><li><Check size={17} />Confirm the provider&apos;s current features, pricing, and account requirements.</li><li><Check size={17} />Check access controls, integration options, and data handling against your requirements.</li><li><Check size={17} />Try representative inputs and plan how exceptions will be reviewed.</li></ul></section>{category && <CategoryNote category={category} />}</div><aside className="mf-ecosystem-detail-sidebar"><Layers size={25} /><h2>Connect the tool<br />to the workflow.</h2><p>Map the trigger, data, rules, and destination before building an integration.</p><Link href="/workflow-audit">Audit your workflow<ArrowRight size={15} /></Link><Link href="/contact">Talk to ManasFlow<ArrowUpRight size={15} /></Link></aside></div>{related.length > 0 && <section className="mf-ecosystem-detail-section"><h2>Related tools</h2><div className="mf-ecosystem-tool-grid">{related.map(item => <ToolCard key={item.route} tool={item} />)}</div></section>}<Link className="mf-ecosystem-back" href="/ai-tools"><ArrowLeft size={15} />Back to the AI tools directory</Link></div></article>;
+  const matchedBots = relatedBotsFor(`${tool.name} ${tool.description} ${toolCategories.map(item => `${item.title} ${item.description}`).join(" ")}`, 3);
+  const evaluationFaqs = [
+    {
+      question: `What does ${tool.name} do?`,
+      answer: `${tool.name}${tool.domain ? ` (${tool.domain})` : ""} is listed under ${toolCategories.map(item => item.title).join(", ") || "AI tools"}: ${tool.description}`,
+    },
+    {
+      question: `What limits should teams check before adopting ${tool.name}?`,
+      answer: category?.limitations.length
+        ? `${category.limitations.join(". ")}. Always validate exports, webhooks, API rate limits, and permission scopes against your production stack.`
+        : `Verify API endpoints, authentication scopes, rate limits, pricing tiers, and manual fallback paths with representative production inputs before connecting ${tool.name} to core systems.`,
+    },
+    {
+      question: `How does ManasFlow integrate ${tool.name} into production workflows?`,
+      answer: category?.solution
+        ? `${category.solution} ManasFlow wires ${tool.name} to your CRM, database, and messaging systems with explicit retries, audit logs, and human escalation.`
+        : `ManasFlow connects ${tool.name} with your existing CRM, data warehouse, and internal operations tools using maintainable APIs, retries, monitoring, and human-in-the-loop review where needed.`,
+    },
+  ];
+  return <article className="mf-ecosystem-page"><header className="mf-ecosystem-detail-hero"><div className="mf-container"><Breadcrumb parent="AI Tools" parentHref="/ai-tools" title={tool.name} /><div className="mf-ecosystem-tags">{toolCategories.map(item => <Link key={item.slug} href={`/ai-tools/category/${item.slug}`}>{item.title}</Link>)}</div><h1>{tool.name}</h1><p>{tool.description}</p><div className="mf-ecosystem-hero-actions">{tool.website && <a href={tool.website} target="_blank" rel="noopener noreferrer">Visit {tool.domain}<ExternalLink size={16} /></a>}<Link href="/consultation">Discuss an integration<ArrowUpRight size={16} /></Link></div></div></header><div className="mf-container mf-ecosystem-detail-content"><div className="mf-ecosystem-detail-layout"><div>
+    <section className="mf-ecosystem-detail-section"><h2>Where {tool.name} fits</h2><p>{tool.description}</p>{toolCategories.map(item => <p key={item.slug}>Listed in <Link className="mf-ecosystem-inline-ref" href={`/ai-tools/category/${item.slug}`}>{item.title}</Link>: {item.description}</p>)}
+      <dl className="mf-ecosystem-profile-specs"><div><dt>Tool</dt><dd>{tool.name}</dd></div>{tool.domain && <div><dt>Official domain</dt><dd>{tool.domain}</dd></div>}<div><dt>Directory categories</dt><dd>{toolCategories.map(item => item.title).join(", ") || "AI Tools"}</dd></div></dl>
+    </section>
+    <section className="mf-ecosystem-detail-section"><h2>Before deploying {tool.name}</h2><ul className="mf-ecosystem-checklist"><li><Check size={17} />Define the exact input data, trigger events, and downstream system of record {tool.name} needs to update.</li><li><Check size={17} />Confirm {tool.domain || tool.name} plan limits, API authentication, webhook reliability, and export options.</li><li><Check size={17} />Review role-based access controls, PII boundaries, and audit retention requirements before pilot rollout.</li><li><Check size={17} />Test edge cases with representative records and establish human escalation when confidence is low.</li></ul></section>
+    {category && <CategoryNote category={category} />}
+    <section className="mf-ecosystem-detail-section"><h2>Integration architecture for {tool.name}</h2><p>Teams typically connect {tool.name} as a specialized step inside a broader operational pipeline rather than an isolated inbox or manual dashboard.</p><div className="mf-ecosystem-pattern-grid"><article><h3>1. Event &amp; trigger capture</h3><p>Capture structured records or webhook payloads when new events arrive from your CRM, forms, support desk, or billing system.</p></article><article><h3>2. Processing &amp; validation</h3><p>Route validated inputs through {tool.name} or companion models with schema checks, retries, and deterministic business rules.</p></article><article><h3>3. Sync back &amp; alerting</h3><p>Write audited outputs back to your source of truth and notify owners in Slack or email whenever manual review is required.</p></article></div></section>
+    {matchedBots.length > 0 && <section className="mf-ecosystem-detail-section"><h2>Related automation templates</h2><div className="mf-ecosystem-bot-grid">{matchedBots.map(bot => <BotCard key={bot.route} bot={bot} headingLevel={3} />)}</div></section>}
+    <section className="mf-ecosystem-detail-section mf-ecosystem-tool-faq"><h2>Frequently asked questions about {tool.name}</h2>{evaluationFaqs.map(item => <details key={item.question}><summary>{item.question}<ChevronDown size={16} /></summary><p>{item.answer}</p></details>)}</section>
+  </div><aside className="mf-ecosystem-detail-sidebar"><Layers size={25} /><h2>Connect {tool.name}<br />to your workflow.</h2><p>Map the trigger, data, rules, and destination before building an integration.</p><Link href="/workflow-audit">Audit your workflow<ArrowRight size={15} /></Link><Link href="/contact">Talk to ManasFlow<ArrowUpRight size={15} /></Link></aside></div>{related.length > 0 && <section className="mf-ecosystem-detail-section"><h2>Alternatives and peer tools in {category?.title || "this category"}</h2><div className="mf-ecosystem-tool-grid">{related.map(item => <ToolCard key={item.route} tool={item} />)}</div></section>}<Link className="mf-ecosystem-back" href="/ai-tools"><ArrowLeft size={15} />Back to the AI tools directory</Link></div></article>;
 }
 
 function EmptyResults({ reset }: { reset: () => void }) {
   return <div className="mf-ecosystem-empty" role="status" data-nosnippet=""><Search size={25} /><h3>No matching results</h3><p>Try a broader term or clear the selected filters.</p><button type="button" onClick={reset}>Clear filters<ArrowRight size={14} /></button></div>;
 }
 
-function BotCard({ bot }: { bot: BotTemplate }) {
-  return <article className="mf-ecosystem-bot-card"><div className="mf-ecosystem-tags"><span>{bot.category}</span><span>ManasFlow</span></div><h2><Link href={bot.route}>{bot.name}</Link></h2><p>{bot.description}</p><div className="mf-ecosystem-bot-integrations">{bot.integrations.slice(0, 4).map(item => <span key={item}>{item}</span>)}</div><Link className="mf-ecosystem-card-link" href={bot.route}>View template<ArrowRight size={13} /></Link></article>;
+function BotCard({ bot, headingLevel = 2 }: { bot: BotTemplate; headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 3 ? "h3" : "h2";
+  return <article className="mf-ecosystem-bot-card"><div className="mf-ecosystem-tags"><span>{bot.category}</span><span>ManasFlow</span></div><Heading><Link href={bot.route}>{bot.name}</Link></Heading><p>{bot.description}</p><div className="mf-ecosystem-bot-integrations">{bot.integrations.slice(0, 4).map(item => <span key={item}>{item}</span>)}</div><Link className="mf-ecosystem-card-link" href={bot.route}>View template<ArrowRight size={13} /></Link></article>;
 }
 
 function BotDirectory({ workflows = false }: { workflows?: boolean }) {

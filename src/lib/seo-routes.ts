@@ -14,6 +14,7 @@ for (const page of services) {
 for (const tool of tools.tools) ROUTE_ALIASES[`/tools/${tool.slug}`] = `/${tool.slug}`;
 
 export const NOINDEX_ROUTES = new Set(["/privacy", "/terms", "/cookies"]);
+export const isPaginatedRoute = (route: string) => route.includes("?page=");
 export function canonicalRoute(route: string) {
   const normalized = route === "/" ? route : route.replace(/\/$/, "");
   return ROUTE_ALIASES[normalized] || normalized;

@@ -180,9 +180,16 @@
   margin-top: 64px;
   padding-bottom: 32px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   gap: 8px;
   font-size: 14px;
+}
+.mf-blog-pagination .mf-page-ellipsis {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  padding-inline: 4px;
 }
 .mf-blog-pagination > a,
 .mf-blog-pagination > span {

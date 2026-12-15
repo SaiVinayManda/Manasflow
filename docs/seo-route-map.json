@@ -26658,6 +26658,10 @@
         "route": "/"
       },
       {
+        "name": "Playbooks",
+        "route": "/playbooks"
+      },
+      {
         "name": "CLAUDE.md and AGENTS.md examples library",
         "route": "/claude-md-examples"
       }
@@ -35002,6 +35006,10 @@
         "route": "/"
       },
       {
+        "name": "Playbooks",
+        "route": "/playbooks"
+      },
+      {
         "name": "Grok Bot examples: what people actually use it for",
         "route": "/grok-bot-examples"
       }
@@ -35496,6 +35504,10 @@
       {
         "name": "Home",
         "route": "/"
+      },
+      {
+        "name": "Playbooks",
+        "route": "/playbooks"
       },
       {
         "name": "Jev use cases and examples: what people are building",
@@ -37030,6 +37042,10 @@
         "route": "/"
       },
       {
+        "name": "Platform",
+        "route": "/platform"
+      },
+      {
         "name": "How We Actually Build",
         "route": "/philosophy"
       }
@@ -37392,6 +37408,10 @@
       {
         "name": "Home",
         "route": "/"
+      },
+      {
+        "name": "Playbooks",
+        "route": "/playbooks"
       },
       {
         "name": "Everything you need to ship with AI",

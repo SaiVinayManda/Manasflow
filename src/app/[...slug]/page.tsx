@@ -65,11 +65,24 @@ async function DetailPage({ params }: Props) {
   if (!content) notFound();
   const industry = industryData.industries.find(item => item.href === route);
   const answer = route === "/blog/geo-optimization-for-ai-search" ? { question: "How can businesses appear in AI-generated answers?", answer: "Businesses can improve their chances by publishing clear, accurate answers to relevant questions, supporting claims with credible evidence and making pages accessible to search engines. Visibility is not guaranteed: AI systems select and synthesize sources in different ways." } : route === "/case-studies/customer-support-automation" || route === "/blog/ai-customer-support-agent-development" ? { question: "Can AI resolve customer enquiries without human intervention?", answer: "AI can resolve some routine enquiries when it has reliable information and permission to take the required actions. Complex, uncertain or sensitive cases should be routed to a person, with monitoring and an escalation path." } : industry ? { question: `How can AI automation help ${industry.label.toLowerCase()}?`, answer: industry.summary } : null;
+  const dayMatch = route.match(/^\/resources\/claude-code-challenge\/day-(\d+)$/);
+  const dayNumber = dayMatch ? Number.parseInt(dayMatch[1], 10) : null;
+  const prevDay = dayNumber && routes.has(`/resources/claude-code-challenge/day-${dayNumber - 1}`) ? `/resources/claude-code-challenge/day-${dayNumber - 1}` : null;
+  const nextDay = dayNumber && routes.has(`/resources/claude-code-challenge/day-${dayNumber + 1}`) ? `/resources/claude-code-challenge/day-${dayNumber + 1}` : null;
+  const isModelDetail = route.startsWith("/free-models/") || route.startsWith("/models/");
   return <article className="mf-detail-page">
     <SubpageHero badge={route.split("/")[1]?.replaceAll("-", " ") || "ManasFlow"} title={summary.title} description={summary.description} />
     {answer && <DirectAnswer {...answer} />}
     <DetailContent blocks={content.blocks.filter((block, index) => !(index === 0 && block.kind === "heading" && block.level === 1))} />
-    <nav className="mf-detail-related" aria-label="Related pages"><Link href="/blog">Blog</Link><Link href="/playbooks">Playbooks</Link><Link href="/industries">Industries</Link><Link href="/case-studies">Case studies</Link></nav>
+    {dayNumber !== null && <nav className="mf-detail-related" aria-label="Challenge navigation">
+      {prevDay && <Link href={prevDay}>← Day {dayNumber - 1}</Link>}
+      <Link href="/resources/claude-code-challenge">52-Day Claude Code Challenge</Link>
+      {nextDay && <Link href={nextDay}>Day {dayNumber + 1} →</Link>}
+    </nav>}
+    <nav className="mf-detail-related" aria-label="Related pages">
+      {isModelDetail && <><Link href="/directory">Free AI Models</Link><Link href="/ai-model-comparison">Model Comparison</Link><Link href="/ai-model-pricing-index">Model Pricing Index</Link></>}
+      <Link href="/blog">Blog</Link><Link href="/playbooks">Playbooks</Link><Link href="/industries">Industries</Link><Link href="/case-studies">Case studies</Link>
+    </nav>
     <PageCallout />
   </article>;
 }

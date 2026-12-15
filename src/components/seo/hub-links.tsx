@@ -2,8 +2,15 @@ import Link from "next/link";
 import { indexableRoutes, pageBreadcrumbs, seoContent } from "@/lib/seo";
 
 const hubs: Record<string, string> = {
-  "/services": "Services", "/tools": "Free Tools", "/playbooks": "Playbooks",
-  "/industries": "Industries", "/case-studies": "Case Studies",
+  "/services": "Services",
+  "/platform": "Platform & Engineering",
+  "/tools": "Free Tools",
+  "/playbooks": "Playbooks",
+  "/industries": "Industries",
+  "/case-studies": "Case Studies",
+  "/blog": "All Blog Articles",
+  "/directory": "Free AI Models Directory",
+  "/ai-model-comparison": "AI Model Guides",
 };
 
 export function HubLinks({ route }: { route: string }) {

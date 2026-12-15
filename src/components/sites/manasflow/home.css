@@ -1,7 +1,7 @@
 .manasflow-home { width:100%; overflow-x:clip; }
 .mf-hero { position:relative; height:100vh; height:100svh; max-height:100svh; overflow:hidden; isolation:isolate; }
 .hero-mountains,.hero-shade,.hero-dots,.hero-grid,.hero-focus { position:absolute; inset:0; pointer-events:none; }
-.hero-mountains { z-index:-3; background:url('/sites/manasflow/hero-pixel-mountains.webp') center/cover no-repeat; opacity:.5; }
+.hero-mountains { z-index:-3; background:url('/sites/manasflow/hero-ai-workflow.webp') center/cover no-repeat; opacity:.9; }
 .hero-shade { z-index:-2; background:linear-gradient(to bottom,#0f0f154d,#0f0f151a,#0f0f1599); }
 .hero-dots { background-image:radial-gradient(circle,#f0edee4d 1.2px,transparent 1.2px); background-size:7px 7px; background-position:3.5px 3.5px; mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,black 10%,#000b 30%,#0005 50%,transparent 70%); }
 .hero-grid { background-image:linear-gradient(#f0edee24 1px,transparent 1px),linear-gradient(90deg,#f0edee24 1px,transparent 1px); background-size:32px 32px; mask-image:linear-gradient(to bottom,transparent 40%,#0005 60%,#0008 100%); }
