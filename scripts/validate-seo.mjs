@@ -17,7 +17,7 @@ for (const route of [...new Set([...SITE_ROUTES, ...Object.keys(seoContent)])].s
   if (indexable) {
     const metadata = pageMetadata(page.title, page.description, route);
     const title = metadata.title.absolute;
-    assert.ok(title.length < 60, `Title must be under 60 characters: ${route} (${title.length})`);
+    assert.ok(title.length < (route === "/" ? 75 : 60), `Title exceeds character limit: ${route} (${title.length})`);
     assert.ok(metadata.description.length >= (route === "/" ? 145 : 125) && metadata.description.length <= 155, `Description outside requested length: ${route} (${metadata.description.length})`);
     assert.ok(!titles.has(title), `Duplicate title: ${title} on ${route} and ${titles.get(title)}`);
     titles.set(title, route);

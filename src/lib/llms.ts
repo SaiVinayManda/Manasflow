@@ -2,6 +2,8 @@ import { loadDetailContent } from "./details-loader";
 import { absoluteUrl, indexableRoutes, seoContent } from "./seo";
 import { pageBreadcrumbs } from "./seo";
 import { site } from "./site";
+import { CAL_BOOKING_URL } from "./booking";
+import { WHATSAPP_PROFILE_URL } from "./contact";
 import services from "@/data/manasflow/service-pages.json";
 import { PRODUCT_PAGES } from "@/data/manasflow/products";
 import { getInteractiveTool } from "./interactive-tool-data";
@@ -9,7 +11,7 @@ import { pageFaqs } from "./seo";
 import { CALCULATOR_CONFIG } from "./calculator-config";
 import { calculateTool } from "./tool-calculations";
 
-const intro = `# ManasFlow\n\n> ${site.description}\n\nCanonical website: ${site.url}\nContact: ${site.email}\n`;
+const intro = `# ManasFlow (also known as Manas Flow or Manas)\n\n> ${site.description}\n\nBrand aliases: ${site.name}, ${site.alternateNames.join(", ")}\nCanonical URL: ${site.url}\nCore expertise: ${site.knowsAbout.join(", ")}\nContact: ${site.email} | WhatsApp: ${WHATSAPP_PROFILE_URL} | Book a call: ${CAL_BOOKING_URL}\nHeadquarters: ${site.registeredLocation} (${site.workingLocation})\n`;
 function groupName(route: string) {
   const hub = pageBreadcrumbs(route)[1]?.route;
   if (route === "/services" || hub === "/services") return "Core Services";

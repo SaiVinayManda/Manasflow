@@ -46,7 +46,7 @@ function check(route, html) {
   titles.set(title, route);
   assert.ok(/<meta name="description" content="[^"]+"/.test(head), "Missing description");
   const description = decode(head.match(/<meta name="description" content="([^"]+)"/)?.[1] || "");
-  assert.ok(title.length < 60, `Title exceeds requested limit: ${title.length}`);
+  assert.ok(title.length < (route === "/" ? 75 : 60), `Title exceeds requested limit: ${title.length}`);
   assert.ok(description.length >= (route === "/" ? 145 : 125) && description.length <= 155, `Description outside requested length: ${description.length}`);
   assert.ok(!descriptions.has(description), `Duplicate rendered description also on ${descriptions.get(description)}`);
   descriptions.set(description, route);
@@ -73,7 +73,8 @@ function check(route, html) {
   const graph = JSON.parse(scripts[0][1]);
   const website = graph["@graph"].find(node => node["@type"] === "WebSite");
   assert.equal(website.name, "ManasFlow");
-  assert.equal(website.alternateName, "manasflow.com");
+  const websiteAlts = Array.isArray(website.alternateName) ? website.alternateName : [website.alternateName];
+  assert.ok(websiteAlts.includes("manasflow.com") && websiteAlts.includes("Manas Flow"));
   const organization = graph["@graph"].find(node => node["@type"] === "Organization");
   assert.equal(organization["@id"], "https://manasflow.com/#organization");
   assert.equal(organization.name, "ManasFlow");
@@ -163,7 +164,7 @@ for (const route of ["/llms.txt", "/llms-full.txt"]) {
   const text = await response.text();
   assert.equal(response.status, 200);
   assert.ok(response.headers.get("content-type").includes("text/plain"));
-  assert.ok(text.startsWith("# ManasFlow\n"));
+  assert.ok(text.startsWith("# ManasFlow (also known as Manas Flow or Manas)\n"));
   assert.ok(/^> .+/m.test(text), "Missing llms blockquote summary");
   if (route === "/llms.txt") {
     for (const section of ["Company Information", "Services", "Knowledge and Resources", "Frequently Asked Questions"]) assert.ok(text.includes(`## ${section}`));

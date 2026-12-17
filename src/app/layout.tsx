@@ -27,7 +27,7 @@ export const viewport: Viewport = { themeColor: "#0f0f15", colorScheme: "dark" }
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "ManasFlow | AI Transformation & Automation", template: "%s | ManasFlow" },
+  title: { default: "ManasFlow (Manas Flow) — AI Automation Agency & SaaS Engineering Studio", template: "%s | ManasFlow" },
   description: site.description,
   applicationName: site.name,
   manifest: "/site.webmanifest",
@@ -48,10 +48,10 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website", siteName: site.name, locale: "en_US", url: site.url,
-    title: "ManasFlow | AI Transformation & Automation", description: site.description,
-    images: [{ url: "/sites/manasflow/social-card.png", width: 1200, height: 630, alt: "ManasFlow — Scale your business with AI automation" }],
+    title: "ManasFlow (Manas Flow) — AI Automation Agency & SaaS Engineering Studio", description: site.description,
+    images: [{ url: "/sites/manasflow/social-card.png", width: 1200, height: 630, alt: "ManasFlow (Manas Flow) — Scale your business with AI automation" }],
   },
-  twitter: { card: "summary_large_image", title: "ManasFlow | AI Transformation & Automation", description: site.description, images: ["/sites/manasflow/social-card.png"] },
+  twitter: { card: "summary_large_image", title: "ManasFlow (Manas Flow) — AI Automation Agency & SaaS Engineering Studio", description: site.description, images: ["/sites/manasflow/social-card.png"] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

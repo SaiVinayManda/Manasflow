@@ -12,6 +12,7 @@ import hubs from "@/data/manasflow/hub-metadata.json";
 import { getInteractiveTool } from "./interactive-tool-data";
 import { canonicalRoute, isPaginatedRoute, NOINDEX_ROUTES } from "./seo-routes";
 import { site } from "./site";
+import { CAL_BOOKING_URL } from "./booking";
 import { WHATSAPP_PHONE, WHATSAPP_PROFILE_URL } from "./contact";
 
 export type SeoContent = {
@@ -90,12 +91,19 @@ export function pageGraph(route: string) {
   const url = absoluteUrl(route);
   const crumbs = pageBreadcrumbs(route);
   const pageId = `${url}#webpage`;
+  const brandAlternateNames = [...site.alternateNames];
+  const officialProfiles = [WHATSAPP_PROFILE_URL, CAL_BOOKING_URL];
   const graph: SchemaNode[] = [
-    { "@type": "Organization", "@id": organizationId, name: site.name, url: site.url, logo: `${site.url}/logo.svg`, email: site.email,
-      telephone: WHATSAPP_PHONE, sameAs: [WHATSAPP_PROFILE_URL],
+    { "@type": "Organization", "@id": organizationId, name: site.name, alternateName: brandAlternateNames, url: site.url, logo: `${site.url}/logo.svg`, email: site.email,
+      telephone: WHATSAPP_PHONE, sameAs: officialProfiles,
       contactPoint: [{ "@type": "ContactPoint", contactType: "project enquiries", telephone: WHATSAPP_PHONE, url: WHATSAPP_PROFILE_URL }],
-      description: site.description, knowsAbout: ["AI Automation", "n8n", "Claude Code", "LLM Agents", "SaaS Engineering"] },
-    { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.name, alternateName: "manasflow.com", inLanguage: "en", publisher: { "@id": organizationId } },
+      description: site.description, knowsAbout: [...site.knowsAbout] },
+    { "@type": "ProfessionalService", "@id": `${site.url}/#professional-service`, name: site.name, alternateName: brandAlternateNames, url: site.url, image: `${site.url}/sites/manasflow/social-card.png`, email: site.email,
+      telephone: WHATSAPP_PHONE, sameAs: officialProfiles, knowsAbout: [...site.knowsAbout],
+      description: site.description,
+      address: { "@type": "PostalAddress", addressLocality: "Milan", addressCountry: "IT" },
+      parentOrganization: { "@id": organizationId } },
+    { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.name, alternateName: [...brandAlternateNames, "manasflow.com"], inLanguage: "en", publisher: { "@id": organizationId } },
     ...Object.entries(hubs).flatMap(([href, hub]) => "label" in hub ? [{ "@type": "SiteNavigationElement", "@id": `${site.url}/#nav-${href.slice(1)}`, name: hub.label, url: absoluteUrl(href), isPartOf: { "@id": `${site.url}/#website` } }] : []),
     { "@type": "WebPage", "@id": pageId, url, name: page.title, description: page.description, inLanguage: "en", about: { "@id": organizationId }, isPartOf: { "@id": `${site.url}/#website` }, publisher: { "@id": organizationId },
       ...(crumbs.length ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),

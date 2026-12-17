@@ -12,7 +12,9 @@ export function pageMetadata(title: string, description: string, route: string):
   const hub = (hubMetadataData as Record<string, { title: string; description: string }>)[route];
   const tool = getToolProduct(route);
   const socialImage = tool ? toolCardUrl(tool.slug) : "/sites/manasflow/social-card.png";
-  const pageTitle = `${(hub?.title || record?.seoTitle || title).replace(/\s*\|\s*ManasFlow$/i, "")} | ${site.name}`;
+  const pageTitle = route === "/"
+    ? hub?.title || `${title} | ${site.name}`
+    : `${(hub?.title || record?.seoTitle || title).replace(/\s*\|\s*ManasFlow$/i, "")} | ${site.name}`;
   const summary = hub?.description || record?.seoDescription || description || record?.description || `${title}. Explore practical AI automation resources, implementation guidance, and engineering with ${site.name}.`;
   const noindex = NOINDEX_ROUTES.has(route) || isPaginatedRoute(route);
   return {

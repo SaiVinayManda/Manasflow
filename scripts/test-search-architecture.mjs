@@ -127,7 +127,7 @@ if (process.env.SEO_BASE_URL) {
   assert.ok(robots.includes("Sitemap: https://manasflow.com/sitemap.xml"));
   const llms = await getHtml("/llms.txt");
   const full = await getHtml("/llms-full.txt");
-  assert.ok(llms.startsWith("# ManasFlow\n\n> "));
+  assert.ok(llms.startsWith("# ManasFlow (also known as Manas Flow or Manas)\n\n> "));
   assert.equal((llms.match(/^## Optional$/gm) || []).length, 1);
   const required = [...hubs, "/playbooks", ...services.map(service => `/${service.slug}`), ...PRODUCT_PAGES.map(product => `/${product.slug}`), ...tools.tools.map(tool => `/${tool.slug}`), ...ecosystem.categories.map(category => `/ai-tools/category/${category.slug}`), ...Object.keys(seoContent).filter(route => /^\/(playbooks|resources)\//.test(route)), ...blogs];
   for (const route of required) assert.ok(llms.includes(`](https://manasflow.com${route})`), `${route}: canonical LLM index entry`);

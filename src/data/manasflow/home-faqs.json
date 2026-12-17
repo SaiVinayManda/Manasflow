@@ -1,5 +1,9 @@
 [
   {
+    "question": "What is ManasFlow (Manas Flow)?",
+    "answer": "ManasFlow (also known as Manas Flow, ManasFlow AI, or Manas) is an AI automation agency and SaaS engineering studio. Our embedded engineers build custom AI agents, n8n workflows, RAG pipelines, and production web applications that connect existing business tools and automate repetitive operations so teams can scale without increasing headcount."
+  },
+  {
     "question": "What types of processes can you automate?",
     "answer": "We specialize in automating repetitive workflows across operations, marketing, sales, and customer support using AI and custom logic. Examples include lead qualification, invoice processing, customer onboarding, and data synchronization between systems. We design solutions for complex processes with enterprise-grade security."
   },
