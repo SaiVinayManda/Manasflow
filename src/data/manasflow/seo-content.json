@@ -18613,13 +18613,13 @@
     "seoDescription": "Test simulated AI lead qualification, invoice extraction with approval queues, and support triage workflows before booking a roadmap call."
   },
   "/careers": {
-    "title": "Careers – AI Engineer & Automation Jobs",
-    "description": "Build AI that actually runs. Join ManasFlow as an AI engineer, n8n developer, or automation specialist. Show us what you’ve built.",
+    "title": "Careers — AI, BDE & Internships",
+    "description": "Join ManasFlow worldwide remote: AI engineers, commission-based BDEs (freshers welcome), and flexible student internships. Apply online.",
     "source": "src/app/careers/page.tsx",
     "modified": "2026-11-20T01:35:28+01:00",
     "firstRecorded": "2026-10-28T22:40:55+01:00",
-    "seoTitle": "Careers – AI Engineer & Automation Jobs",
-    "seoDescription": "Build AI that actually runs. Join ManasFlow as an AI engineer, n8n developer, or automation specialist. Show us what you’ve built."
+    "seoTitle": "Careers — AI, BDE & Internships",
+    "seoDescription": "Join ManasFlow worldwide remote: AI engineers, commission-based BDEs (freshers welcome), and flexible student internships. Apply online."
   },
   "/case-studies": {
     "title": "Case Studies — AI Automation Success Stories",
@@ -24160,7 +24160,7 @@
     "title": "ManasFlow (Manas Flow) — AI Automation Agency & SaaS Engineering Studio",
     "description": "ManasFlow (Manas Flow) builds custom AI agents, workflow automations, and SaaS engineering solutions to scale operations. Book a free strategy call.",
     "source": "src/app/page.tsx",
-    "modified": "2026-12-02T00:08:58+01:00",
+    "modified": "2026-12-17T09:43:39+01:00",
     "firstRecorded": "2026-03-24T15:26:49-05:00",
     "seoTitle": "ManasFlow (Manas Flow)",
     "seoDescription": "ManasFlow (Manas Flow) builds custom AI agents, workflow automations, and SaaS engineering solutions to scale operations. Book a free strategy call."

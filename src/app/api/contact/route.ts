@@ -92,8 +92,18 @@ export async function POST(request: Request) {
   if (kind === "industry-blueprint" && !name) {
     return NextResponse.json({ ok: false, error: "Please enter your name and work email." }, { status: 400 });
   }
-  if (kind === "career" && (!name || !str(body.linkedin, 300) || !str(body.github, 300))) {
-    return NextResponse.json({ ok: false, error: "Please provide your name, email, LinkedIn, and GitHub profile links." }, { status: 400 });
+  const careerRole = str(body.role, 120) || "AI Automation Engineer Partner";
+  const isEngineerCareer = careerRole === "AI Automation Engineer Partner" || careerRole === "AI Automation Engineer";
+  if (kind === "career" && (!name || !str(body.linkedin, 300) || (isEngineerCareer && !str(body.github, 300)))) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: isEngineerCareer
+          ? "Please provide your name, email, LinkedIn, and GitHub profile links."
+          : "Please provide your name, email, and LinkedIn profile link.",
+      },
+      { status: 400 },
+    );
   }
 
   const fingerprint = idempotencyKey
@@ -127,31 +137,42 @@ export async function POST(request: Request) {
         : kind === "opportunity-assessment"
           ? `Automation opportunity report: ${company || name}`
           : kind === "career"
-            ? `ManasFlow engineering application: ${name}`
+            ? `${careerRole === "AI & Automation Engineering Intern" ? "Tech Internship Application" : careerRole === "Social Media & Content Growth Intern" ? "Social Media Internship Application" : careerRole === "AI Research & Operations Intern" ? "AI Research & Ops Internship Application" : /business development/i.test(careerRole) ? "ManasFlow business development application" : "ManasFlow engineering application"}: ${name}`
             : `Project enquiry: ${company || name} (${service})`;
 
   const text =
     kind === "roi-roadmap" || kind === "opportunity-assessment"
       ? `Work email: ${email}\nName: ${name || "Not provided"}\n\n${str(body.summary, 4000)}`
       : kind === "career"
-        ? `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "Not provided"}\nLinkedIn: ${str(body.linkedin, 300)}\nGitHub: ${str(body.github, 300)}\nDemo: ${str(body.video, 300)}\nLanguages: ${str(body.languages, 60)}\nSkills: ${str(body.skills, 400)}`
+        ? [
+          `Role: ${careerRole}`,
+          `Name: ${name}`,
+          `Email: ${email}`,
+          `Phone: ${phone || "Not provided"}`,
+          `LinkedIn: ${str(body.linkedin, 300)}`,
+          ...(str(body.github, 300) ? [`GitHub: ${str(body.github, 300)}`] : []),
+          ...(str(body.video, 300) ? [`Video: ${str(body.video, 300)}`] : []),
+          `Languages: ${str(body.languages, 60)}`,
+          `Skills / Strengths: ${str(body.skills, 400)}`,
+          ...(details ? ["", "Candidate note:", details] : []),
+        ].join("\n")
         : [
-            "Hello ManasFlow,",
-            "",
-            `Name: ${name}`,
-            `Email: ${email}`,
-            `Company: ${company || "Not specified"}`,
-            `Website: ${website || "Not provided"}`,
-            `Phone: ${phone || "Not provided"}`,
-            ...(industry ? [`Industry: ${industry}`] : []),
-            `Service: ${service || "Not specified"}`,
-            `Timeline: ${timeline || "Not specified"}`,
-            `Project budget: ${budget || "Not specified"}`,
-            `Indicative lead score: ${score.score}/100 (${score.tier})`,
-            "",
-            "Project details:",
-            details,
-          ].join("\n");
+          "Hello ManasFlow,",
+          "",
+          `Name: ${name}`,
+          `Email: ${email}`,
+          `Company: ${company || "Not specified"}`,
+          `Website: ${website || "Not provided"}`,
+          `Phone: ${phone || "Not provided"}`,
+          ...(industry ? [`Industry: ${industry}`] : []),
+          `Service: ${service || "Not specified"}`,
+          `Timeline: ${timeline || "Not specified"}`,
+          `Project budget: ${budget || "Not specified"}`,
+          `Indicative lead score: ${score.score}/100 (${score.tier})`,
+          "",
+          "Project details:",
+          details,
+        ].join("\n");
 
   const payload: Record<string, unknown> = {
     name,
@@ -178,10 +199,10 @@ export async function POST(request: Request) {
       idempotencyKey: idempotencyKey || undefined,
       confirmation: kind === "contact" || kind === "roi-roadmap" || kind === "industry-blueprint"
         ? {
-            to: email,
-            subject: "We received your ManasFlow enquiry",
-            text: `Hi ${name || "there"},\n\nThank you for contacting ManasFlow. Our engineering team has received your request (${service || industry || "AI automation"}) and will respond within one business day.\n\nIf you prefer to pick a time directly on our calendar:\nhttps://cal.com/manasflow/30min\n\nBest regards,\nManasFlow`,
-          }
+          to: email,
+          subject: "We received your ManasFlow enquiry",
+          text: `Hi ${name || "there"},\n\nThank you for contacting ManasFlow. Our engineering team has received your request (${service || industry || "AI automation"}) and will respond within one business day.\n\nIf you prefer to pick a time directly on our calendar:\nhttps://cal.com/manasflow/30min\n\nBest regards,\nManasFlow`,
+        }
         : undefined,
     });
 

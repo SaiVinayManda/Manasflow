@@ -3,7 +3,19 @@ import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { CompanyCareersPage } from "@/components/sites/manasflow/company-pages";
 
-export const metadata: Metadata = { ...{ title: "Careers – AI Engineer & Automation Jobs", description: "Build AI that actually runs. Join ManasFlow as an AI engineer, n8n developer, or automation specialist. Show us what you’ve built.", alternates: { canonical: "/careers" } }, ...pageMetadata("Careers – AI Engineer & Automation Jobs", "Build AI that actually runs. Join ManasFlow as an AI engineer, n8n developer, or automation specialist. Show us what you’ve built.", "/careers") };
+export const metadata: Metadata = {
+  ...{
+    title: "Careers — AI, BDE & Internships",
+    description:
+      "Join ManasFlow worldwide remote: AI engineers, commission-based BDEs (freshers welcome), and flexible student internships. Apply online.",
+    alternates: { canonical: "/careers" },
+  },
+  ...pageMetadata(
+    "Careers — AI, BDE & Internships",
+    "Join ManasFlow worldwide remote: AI engineers, commission-based BDEs (freshers welcome), and flexible student internships. Apply online.",
+    "/careers",
+  ),
+};
 
 export default function CareersPage() {
   return <PageSeo route="/careers">{<CompanyCareersPage />}</PageSeo>;

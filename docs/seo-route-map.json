@@ -7,7 +7,7 @@
     "description": "ManasFlow (Manas Flow) builds custom AI agents, workflow automations, and SaaS engineering solutions to scale operations. Book a free strategy call.",
     "breadcrumbs": [],
     "source": "src/app/page.tsx",
-    "lastModified": "2026-12-02T00:08:58+01:00",
+    "lastModified": "2026-12-17T09:43:39+01:00",
     "dateProvenance": "Git content-source history"
   },
   {
@@ -26418,15 +26418,15 @@
     "route": "/careers",
     "canonical": "/careers",
     "indexable": true,
-    "title": "Careers – AI Engineer & Automation Jobs",
-    "description": "Build AI that actually runs. Join ManasFlow as an AI engineer, n8n developer, or automation specialist. Show us what you’ve built.",
+    "title": "Careers — AI, BDE & Internships",
+    "description": "Join ManasFlow worldwide remote: AI engineers, commission-based BDEs (freshers welcome), and flexible student internships. Apply online.",
     "breadcrumbs": [
       {
         "name": "Home",
         "route": "/"
       },
       {
-        "name": "Careers – AI Engineer & Automation Jobs",
+        "name": "Careers — AI, BDE & Internships",
         "route": "/careers"
       }
     ],
