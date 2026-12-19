@@ -52,7 +52,7 @@ function Hero() {
       <p className="micro-label">Start here</p>
       <div className="start-grid">
         <Link href="/resources/claude-code-challenge"><strong>{site.stats.challengeName}</strong><p>Free: setup, hooks, MCPs, agent swarms. {site.stats.challengeDays} days of real builds.</p><ArrowUpRight size={16} /></Link>
-        <Link href="/case-studies"><strong>Client Case Studies</strong><p>45+ production systems shipped across operations, support, and SaaS.</p><ArrowUpRight size={16} /></Link>
+        <Link href="/case-studies"><strong>Client Case Studies</strong><p>10+ production systems shipped across operations, support, and SaaS.</p><ArrowUpRight size={16} /></Link>
         <Link href="/blog"><strong>Blog and Guides</strong><p>AI agents, models, tools, and automation tactics.</p><ArrowUpRight size={16} /></Link>
       </div>
     </div>

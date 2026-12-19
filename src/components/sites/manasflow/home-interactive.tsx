@@ -73,7 +73,7 @@ export function ScrollStory() {
   const wordProgress = Math.min(1, (progress * 5 - active) / .8);
   const words = stories[active][1].split(" ");
   return <div className="scroll-story" ref={ref}><div className="story-sticky">
-    <p className="micro-label">Across 45+ companies shipped · Enterprise to solo operators</p>
+    <p className="micro-label">Across 10+ companies shipped · Enterprise to solo operators</p>
     <h3>The new moat is <span className="accent">speed of execution</span>.</h3>
     <div className="story-label"><span>{stories[active][0]}</span><span>· 0{active + 1} / 05</span></div>
     <p className="story-sentence" aria-label={stories[active][1]}>{words.map((word, index) => <span key={`${active}-${index}`} aria-hidden="true" style={{ opacity: index / words.length <= wordProgress ? 1 : .18 }}>{word} </span>)}</p>

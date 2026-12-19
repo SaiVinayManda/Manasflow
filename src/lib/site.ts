@@ -10,8 +10,8 @@ export const site = {
   knowsAbout: ["AI Automation", "Workflow Automation", "Custom AI Agents", "RAG Pipelines", "SaaS Engineering", "n8n", "Claude Code", "LLM Agents"],
   legalUpdated: "17 October 2026",
   stats: {
-    companiesShipped: "45+",
-    integrationsDeployed: "200+",
+    companiesShipped: "10+",
+    integrationsDeployed: "50+",
     connectedTools: "100+",
     consultationMinutes: 30,
     challengeName: "52-Day Claude Code Challenge",
